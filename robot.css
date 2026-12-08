@@ -1,0 +1,96 @@
+body:has(> .robot-tutorial) {
+  font-family: "Playpen Sans", "Comic Sans MS", cursive;
+  background: #f8f4ee;
+}
+
+.robot-tutorial {
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: clamp(24px, 7vw, 104px);
+  color: #141414;
+  font: 400 clamp(15px, 2vw, 26px)/1.45 "Playpen Sans", "Comic Sans MS", cursive;
+  background: #f8f4ee url("notebook-paper.svg") center top / 100% auto repeat-y;
+}
+
+.robot-tutorial h1,
+.robot-tutorial h2,
+.robot-tutorial h3,
+.robot-tutorial a { color: #0357a3; }
+
+.robot-tutorial h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 6vw, 78px);
+  line-height: 1.07;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.robot-tutorial h1 span {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(transparent 65%, #ffe233 65% 94%, transparent 94%);
+  padding-inline: .08em;
+}
+
+.robot-tutorial h2 {
+  width: fit-content;
+  border-bottom: 2px solid #0357a3;
+}
+
+.robot-tutorial h2,
+.robot-tutorial h3,
+.robot-tutorial p { margin-top: 0; }
+
+.robot-tutorial .note { font-size: .82em; }
+.robot-tutorial header { margin-block: 1rem 2rem; }
+.robot-tutorial > section,
+.robot-tutorial > footer { margin-block: 1.9rem; }
+
+.robot-tutorial .workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 32px);
+}
+
+.robot-tutorial canvas {
+  display: block;
+  width: 100%;
+  border: 1px solid #90aad0;
+  background: #e7eff988;
+  cursor: grab;
+  touch-action: none;
+}
+
+.robot-tutorial canvas:active { cursor: grabbing; }
+
+.robot-tutorial .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .65rem 0;
+}
+
+.robot-tutorial button,
+.robot-tutorial select {
+  font: inherit;
+  color: #064b8c;
+  border: 1px solid #809dbc;
+  border-radius: 4px;
+  padding: .25rem .55rem;
+  background: #fffcf5;
+}
+
+.robot-tutorial button { cursor: pointer; }
+.robot-tutorial button:disabled { opacity: .5; cursor: default; }
+.robot-tutorial select { display: block; max-width: 100%; }
+.robot-tutorial .detail { padding: .65em; background: #fff0a5d9; }
+.robot-tutorial .detail p { margin: 0; }
+.robot-tutorial .wiring { display: grid; gap: 1rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.robot-tutorial .wiring > div { background: #eaf2ffbb; padding: .65em; }
+
+@media (max-width: 700px) {
+  .robot-tutorial .workbench,
+  .robot-tutorial .wiring { grid-template-columns: 1fr; }
+}

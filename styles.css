@@ -83,3 +83,64 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.portfolio {
+  cursor: url("highlighter.svg") 2 21, crosshair;
+}
+
+.hotspot {
+  cursor: inherit;
+}
+
+.sticker-hover-area {
+  pointer-events: all;
+}
+
+[data-highlight-stripe] {
+  clip-path: inset(0 100% 0 0) fill-box;
+  transition: clip-path .32s ease-out;
+}
+
+[data-highlight-stripe].revealed {
+  clip-path: inset(0) fill-box;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-peel-sticker]:hover > g {
+    animation: sticker-hover 1.5s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@keyframes sticker-hover {
+  from {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 4px 4px #17203630);
+  }
+  to {
+    transform: translateY(-9px);
+    filter: drop-shadow(0 12px 7px #17203642);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-highlight-stripe] { transition: none; }
+}
+
+
+.portfolio-top, .portfolio-contact {
+  position: relative;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.portfolio-top { aspect-ratio: 1440 / 3550; }
+.portfolio-contact { aspect-ratio: 1440 / 989; }
+
+.portfolio-contact > .portfolio {
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(-78.21017%);
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line-following robot assembly guide · Abby Han</title>
+<link rel="stylesheet" href="robot.css">
+<script src="robot.js" defer></script>
+</head>
+<body>
+<main class="robot-tutorial">
+<a class="standalone-back" href="index.html#projects">← Back to Projects</a>
+<header>
+<h1><span>Build a line-following robot</span></h1>
+<p>Build a robot that follows a black line using an Arduino Uno, two infrared sensors, and a two-wheel chassis.</p>
+<!-- Uno board photo: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf -->
+</header>
+
+<section class="workbench" aria-label="Interactive 3D model">
+<div class="viewer">
+<canvas id="model" width="800" height="530" aria-label="3D model of the two-wheel line-following robot"></canvas>
+<div class="controls" aria-label="Assembly navigation and view controls">
+<button id="back" type="button" aria-label="Previous assembly step">←</button>
+<button id="next" type="button" aria-label="Next assembly step">→</button>
+<button id="out" type="button" aria-label="Zoom out">−</button>
+<button id="in" type="button" aria-label="Zoom in">+</button>
+<button id="reset" type="button">Reset view</button>
+</div>
+<p class="note">Use the arrows to change steps. Drag to rotate, or click a part for details.</p>
+</div>
+<div class="instructions">
+<div class="detail" aria-live="polite"><h3 id="part"></h3><p id="detail"></p></div>
+</div>
+</section>
+
+<section>
+<h2>Parts list</h2>
+<ul>
+<li>Two-wheel chassis, caster, mounting screws, and nylon standoffs</li>
+<li>Two 3–6 V TT gearmotors, matching wheels, and two analog reflective infrared modules</li>
+<li>Arduino Uno Rev3, TB6612FNG dual motor driver, and jumper wires</li>
+<li>Switched 4×AA NiMH battery pack for the motors, and USB power for the Uno</li>
+</ul>
+</section>
+
+<section>
+<h2>Wiring guide</h2>
+<p>Switch off motor power and unplug USB before wiring. Left and right are from the robot’s perspective. Mount the sensors at the front, facing down.</p>
+<div class="wiring">
+<div><h3>Sensors → Uno</h3><p>Left AO → A0<br>Right AO → A1<br>Both modules: VCC → 5V, GND → GND</p></div>
+<div><h3>Uno → TB6612FNG</h3><p>D5 → PWMA, D7 → AIN1, D8 → AIN2<br>D6 → PWMB, D9 → BIN1, D10 → BIN2<br>D4 → STBY, 5V → VCC, GND → GND</p></div>
+<div><h3>Motors and power</h3><p>Left motor → A01 / A02, Right motor → B01 / B02<br>Battery positive → VM, battery negative → GND<br>Connect the battery, driver, and Uno grounds together. The motors draw power from VM.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Upload and troubleshoot</h2>
+<p><a href="line-follower.ino" download>Download the Arduino sketch</a> · <a href="https://docs.arduino.cc/tutorials/uno-rev3/board-anatomy">Arduino Uno pinout</a></p>
+<ol>
+<li>Lift the wheels off the ground and leave <code>CALIBRATION</code> set to <code>true</code>. Open Serial Monitor at 115200 baud and record each sensor’s readings over black tape and the white surface.</li>
+<li>Enter those readings in the sketch, set <code>CALIBRATION</code> to <code>false</code>, and upload again. Place the line beneath both sensors and check that both wheels turn forward. If one runs backward, disconnect power and swap that motor’s two leads.</li>
+<li>Test at low speed. If readings fluctuate, secure the sensor height, reduce stray light, and recalibrate.</li>
+</ol>
+</section>
+
+<footer><h2>Want help debugging?</h2><p>Email me to arrange a 30-minute session. Include a wiring photo, your code, and the step where you got stuck.</p><a href="https://outlook.office.com/mail/deeplink/compose?to=abbyhan%40moonshotacademy.cn">Email me in Outlook</a></footer>
+</main>
+</body>
+</html>
