@@ -26,7 +26,9 @@ const stickers = [...artwork.querySelectorAll('[data-peel-sticker]')].map((wrapp
   }
   const front = svgElement('g', {'clip-path': `url(#${id}-clip)`});
   const backing = svgElement('path', {fill: `url(#${id}-paper)`, mask: `url(#${id}-mask)`});
-  wrapper.prepend(clip, silhouette, gradient, front);
+  const definitions = svgElement('defs', {});
+  definitions.append(clip, silhouette, gradient);
+  wrapper.prepend(definitions, front);
   front.append(art);
   const hoverArea = svgElement('rect', {x, y, width, height, fill: 'transparent', class: 'sticker-hover-area'});
   wrapper.append(backing, hoverArea);
@@ -35,11 +37,14 @@ const stickers = [...artwork.querySelectorAll('[data-peel-sticker]')].map((wrapp
 
 function draw() {
   const frame = artwork.getBoundingClientRect();
-  const scale = frame.width / 1440;
+  const scale = frame.width / artwork.viewBox.baseVal.width;
+  if (!scale) return;
 
   for (const {front, edge, backing, x, y, width, height} of stickers) {
     const top = frame.top + y * scale;
-    const progress = reduceMotion.matches ? 0 : Math.min(1, Math.max(0, -top / (height * scale)));
+    // Start the peel while the sticker is still visible, and finish at the top edge.
+    const travel = Math.min(innerHeight * 0.5, Math.max(innerHeight * 0.26, height * scale * 0.8));
+    const progress = reduceMotion.matches ? 0 : Math.min(1, Math.max(0, 1 - top / travel));
     backing.style.display = progress ? '' : 'none';
     front.style.clipPath = progress ? '' : 'none';
     if (!progress) continue;
