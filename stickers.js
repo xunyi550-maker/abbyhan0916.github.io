@@ -43,9 +43,12 @@
 
     for (const {front, edge, backing, x, y, width, height} of stickers) {
       const top = frame.top + y * scale;
-      // Start the peel while the sticker is still visible, and finish at the top edge.
-      const travel = Math.min(innerHeight * 0.5, Math.max(innerHeight * 0.26, height * scale * 0.8));
-      const progress = reduceMotion.matches ? 0 : Math.min(1, Math.max(0, 1 - top / travel));
+      const stickerHeight = height * scale;
+      const restingTop = top + window.scrollY;
+      // A sticker already in the opening view starts flat, including the portrait.
+      const start = Math.min(innerHeight * 0.27, restingTop - Math.min(36, restingTop));
+      const finish = -stickerHeight * 0.82;
+      const progress = reduceMotion.matches ? 0 : Math.min(1, Math.max(0, (start - top) / (start - finish)));
       backing.style.display = progress ? '' : 'none';
       front.style.clipPath = progress ? '' : 'none';
       if (!progress) continue;
