@@ -1,0 +1,107 @@
+.mobile-art { display: none; }
+
+@media (max-width: 700px) {
+  .responsive-portfolio { cursor: auto; }
+  .responsive-portfolio .portfolio-top,
+  .responsive-portfolio .portfolio-contact {
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+  .responsive-portfolio .portfolio {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: auto;
+    overflow: visible;
+    transform: none;
+    padding: 1rem clamp(1rem, 5vw, 2rem) 2rem;
+    box-sizing: border-box;
+    background: #f8f4ee url("notebook-paper.svg") center top / auto 440px repeat;
+  }
+  .responsive-portfolio .artwork {
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  .responsive-portfolio .portfolio header {
+    display: flex;
+    flex-direction: column;
+  }
+  .responsive-portfolio .portfolio nav {
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1.4rem;
+  }
+  .responsive-portfolio .portfolio .anchor {
+    position: static;
+    display: block;
+    scroll-margin-top: 1rem;
+  }
+  .responsive-portfolio .portfolio .run {
+    position: static;
+    transform: none;
+    font-size: inherit;
+    line-height: inherit;
+    white-space: normal;
+  }
+  .responsive-portfolio .portfolio .copy {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: .55rem 0 .85rem;
+    overflow-wrap: anywhere;
+  }
+  .responsive-portfolio .portfolio-top .copy br { display: none; }
+  .responsive-portfolio .portfolio .nav-label { display: none; }
+  .responsive-portfolio .portfolio :is(h1, h2).visually-hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 .7rem;
+    clip-path: none;
+    white-space: normal;
+    overflow: visible;
+    color: #0357a3;
+    font: bold clamp(1.6rem, 6vw, 2.5rem)/1.13 Georgia, serif;
+  }
+  .responsive-portfolio .portfolio h3.copy {
+    color: #0357a3;
+    margin: 0 0 .6rem;
+    font-size: 1.15rem;
+  }
+  .responsive-portfolio .portfolio section { margin-top: 2rem; }
+  .responsive-portfolio .portfolio .topic { margin-bottom: 1.35rem; }
+  .responsive-portfolio .portfolio .hotspot {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 0 .65rem;
+    color: #0357a3;
+    font-size: .95rem;
+    background: #ffe778;
+    border: 1px solid #0f5a9e55;
+    border-radius: .3rem;
+  }
+  .responsive-portfolio .portfolio-contact .copy:has(+ .hotspot) { display: none; }
+  .responsive-portfolio .portfolio-contact .hotspot { margin: .3rem .2rem .1rem 0; }
+  .responsive-portfolio .mobile-art {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+    margin: .25rem 0 .8rem;
+    pointer-events: none;
+  }
+  .responsive-portfolio .mobile-portrait { width: min(78%, 320px); align-self: center; }
+  .responsive-portfolio .mobile-seal { width: 105px; }
+  .responsive-portfolio .mobile-school { width: min(44%, 145px); }
+  .robot-tutorial {
+    padding-inline: clamp(1rem, 5vw, 2rem);
+    background-size: auto 440px;
+  }
+  .robot-tutorial canvas { touch-action: pan-y; }
+  .robot-tutorial .controls button { min-height: 44px; min-width: 44px; }
+}
